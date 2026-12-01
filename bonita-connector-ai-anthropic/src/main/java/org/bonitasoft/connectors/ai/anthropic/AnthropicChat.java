@@ -40,6 +40,11 @@ public interface AnthropicChat extends AiChat<AnthropicChatModel> {
         chatModelBuilder.modelName(configuration.getChatModelName().orElse(DEFAULT_MODEL));
         // Temperature
         configuration.getModelTemperature().ifPresent(chatModelBuilder::temperature);
+        // Top P
+        configuration.getTopP().ifPresent(chatModelBuilder::topP);
+        // Max output tokens (sent as max_tokens, mandatory for the Anthropic API:
+        // without it LangChain4j falls back to 1024 and long answers are truncated)
+        configuration.getMaxOutputTokens().ifPresent(chatModelBuilder::maxTokens);
         // Request timeout
         configuration
                 .getRequestTimeout()

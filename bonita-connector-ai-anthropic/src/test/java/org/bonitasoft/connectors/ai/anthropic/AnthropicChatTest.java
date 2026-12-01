@@ -323,4 +323,62 @@ class AnthropicChatTest {
             assertThat(chat.getChatModel()).isNotNull();
         }
     }
+
+    @Nested
+    class OutputTokensAndTopP {
+
+        @Test
+        void should_pass_max_output_tokens_to_the_model() {
+            AiConfiguration config = AiConfiguration.builder()
+                    .apiKey("test-key")
+                    .maxOutputTokens(8192)
+                    .build();
+            AnthropicAskAiChat chat = new AnthropicAskAiChat(config);
+
+            AnthropicChatModel model = chat.getChatModel();
+
+            assertThat(model.defaultRequestParameters().maxOutputTokens()).isEqualTo(8192);
+        }
+
+        @Test
+        void should_keep_langchain4j_default_when_max_output_tokens_not_set() {
+            AiConfiguration config =
+                    AiConfiguration.builder().apiKey("test-key").build();
+            AnthropicAskAiChat chat = new AnthropicAskAiChat(config);
+
+            AnthropicChatModel model = chat.getChatModel();
+
+            assertThat(model.defaultRequestParameters().maxOutputTokens()).isEqualTo(1024);
+        }
+
+        @Test
+        void should_pass_top_p_to_the_model() {
+            AiConfiguration config =
+                    AiConfiguration.builder().apiKey("test-key").topP(0.9).build();
+            AnthropicAskAiChat chat = new AnthropicAskAiChat(config);
+
+            AnthropicChatModel model = chat.getChatModel();
+
+            assertThat(model.defaultRequestParameters().topP()).isEqualTo(0.9);
+        }
+
+        @Test
+        void should_pass_max_output_tokens_for_classify_and_extract() {
+            AiConfiguration config = AiConfiguration.builder()
+                    .apiKey("test-key")
+                    .maxOutputTokens(4096)
+                    .build();
+
+            assertThat(new AnthropicClassifyChat(config)
+                            .getChatModel()
+                            .defaultRequestParameters()
+                            .maxOutputTokens())
+                    .isEqualTo(4096);
+            assertThat(new AnthropicExtractChat(config)
+                            .getChatModel()
+                            .defaultRequestParameters()
+                            .maxOutputTokens())
+                    .isEqualTo(4096);
+        }
+    }
 }
