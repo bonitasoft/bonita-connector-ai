@@ -65,7 +65,9 @@ public abstract class AiConnector extends AbstractConnector {
                     .ifPresent(builder::apiKey);
             getInputValue(URL, String.class).ifPresent(builder::baseUrl);
             getInputValue(CHAT_MODEL_NAME, String.class).ifPresent(builder::chatModelName);
-            getInputValue(TIMEOUT_MS, Integer.class).ifPresent(builder::requestTimeout);
+            getInputValue(TIMEOUT, Integer.class)
+                    .or(() -> getInputValue(TIMEOUT_MS, Integer.class))
+                    .ifPresent(builder::requestTimeout);
             getInputValue(MODEL_TEMPERATURE, Double.class).ifPresent(builder::modelTemperature);
             getInputValue(API_VERSION, String.class).ifPresent(builder::apiVersion);
             getInputValue(ENABLE_DEBUG_LOGGING, Boolean.class).ifPresent(builder::enableDebugLogging);

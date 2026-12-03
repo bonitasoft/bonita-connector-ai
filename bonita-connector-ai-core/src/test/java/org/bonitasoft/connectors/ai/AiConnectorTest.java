@@ -18,6 +18,7 @@ package org.bonitasoft.connectors.ai;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Map;
 import org.bonitasoft.engine.connector.ConnectorException;
 import org.bonitasoft.engine.connector.ConnectorValidationException;
 import org.junit.jupiter.api.Test;
@@ -45,6 +46,37 @@ class AiConnectorTest {
 
         assertThat(connector.getConfiguration()).isNotNull();
         assertThat(connector.getConfiguration().getApiKey()).isEqualTo("changeMe");
+    }
+
+    @Test
+    void request_timeout_should_be_read_from_the_input_declared_in_definitions() throws Exception {
+        DummyAiConnector connector = new DummyAiConnector();
+        connector.setInputParameters(Map.of(AiConfiguration.TIMEOUT, 30000));
+
+        connector.validateInputParameters();
+
+        assertThat(AiConfiguration.TIMEOUT).isEqualTo("requestTimeout");
+        assertThat(connector.getConfiguration().getRequestTimeout()).hasValue(30000);
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void request_timeout_should_still_accept_the_former_key() throws Exception {
+        DummyAiConnector connector = new DummyAiConnector();
+        connector.setInputParameters(Map.of(AiConfiguration.TIMEOUT_MS, 45000));
+
+        connector.validateInputParameters();
+
+        assertThat(connector.getConfiguration().getRequestTimeout()).hasValue(45000);
+    }
+
+    @Test
+    void request_timeout_should_be_empty_when_not_set() throws Exception {
+        DummyAiConnector connector = new DummyAiConnector();
+
+        connector.validateInputParameters();
+
+        assertThat(connector.getConfiguration().getRequestTimeout()).isEmpty();
     }
 
     public static class DummyAiConnector extends AiConnector {

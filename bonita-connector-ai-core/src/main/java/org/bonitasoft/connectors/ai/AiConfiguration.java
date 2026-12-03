@@ -25,7 +25,17 @@ import lombok.Data;
 public class AiConfiguration {
 
     public static final String URL = "url";
+    /** Name of the request timeout input (milliseconds), as declared in the connector definitions. */
+    public static final String TIMEOUT = "requestTimeout";
+    /**
+     * Former key read for the request timeout. No connector definition declares it: kept as a fallback
+     * for callers that set it programmatically.
+     *
+     * @deprecated use {@link #TIMEOUT}
+     */
+    @Deprecated
     public static final String TIMEOUT_MS = "requestTimeoutMs";
+
     public static final String API_KEY = "apiKey";
     // System environment variable name
     public static final String AI_API_KEY = "AI_API_KEY";
