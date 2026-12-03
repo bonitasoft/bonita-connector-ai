@@ -71,6 +71,6 @@ jobs:
             {
               "artifactId": "${{ matrix.connector }}",
               "version": "${{ inputs.version }}",
-              "bonitaMinVersion": "2024.3"
+              "bonitaMinVersion": "12.0.0"
             }
 
